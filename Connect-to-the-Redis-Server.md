@@ -2,7 +2,8 @@ Before connecting to the Redis Server by PowerShell, you must import module into
 
 > [[Import as PowerShell Module]]
 
-### Connect to the Redis Server
+Connect to the Redis Server
+----
 
 As RespClient using RESP, Socket protocol, you only need to think about networking layer.
 
@@ -113,7 +114,8 @@ You can change IO Timeout by adding ```-IoTimeout``` parameter.
 Connect-RedisServer -Host 127.0.0.1 -
 ```
 
-### Connection Management
+Connection Management
+----
 
 Once you connect to the Redis Server connection will be keep in context, thus you don't need to think about how to keep connection.
 
@@ -121,7 +123,8 @@ To Disconnect Connection, check below wiki
 
 [[Disconnect connection]]
 
-### Check current connection
+Check current connection
+----
 
 You can check current connection through ```Get-RedisCurrentInfo```.
 
