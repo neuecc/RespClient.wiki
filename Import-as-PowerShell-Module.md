@@ -24,3 +24,9 @@ Binary     1.1.9.0 RespClient {Connect-RedisServer, Get-RedisCurrentInfo, Discon
 ```
 
 Congratulations!!! Now you are ready to use RespClient with PowerShell.
+
+### Module Autoloading
+
+Since PowerShell v3, there are automated module loading when you set module inside $env:PSModulePath.
+
+If you create RespClient Directory and set RespClient.dll, place them into ```Documents\WindowsPowerShell\Modules\```, then you don't need to import module explicitly.
