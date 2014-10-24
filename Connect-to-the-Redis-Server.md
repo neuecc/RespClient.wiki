@@ -120,3 +120,13 @@ Once you connect to the Redis Server connection will be keep in context, thus yo
 To Disconnect Connection, check below wiki
 
 [[Disconnect connection]]
+
+### Check current connection
+
+You can check current connection through ```Get-RedisCurrentInfo```.
+
+```
+Host         Port       IoTimeout
+----         ----       ---------
+10.0.0.10    6379       -1
+```
