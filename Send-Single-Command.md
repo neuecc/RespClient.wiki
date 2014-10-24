@@ -48,6 +48,8 @@ Check out Redis official page for the commands!
 
 > [Command reference - Redis](http://redis.io/commands)
 
+Here's few sample for your reference.
+
 ### Ping
 
 > [PING](http://redis.io/commands/ping)
