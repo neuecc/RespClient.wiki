@@ -112,3 +112,11 @@ You can change IO Timeout by adding ```-IoTimeout``` parameter.
 ```PowerShell
 Connect-RedisServer -Host 127.0.0.1 -
 ```
+
+### Connection Management
+
+Once you connect to the Redis Server connection will be keep in context, thus you don't need to think about how to keep connection.
+
+To Disconnect Connection, check below wiki
+
+[[Disconnect connection]]
