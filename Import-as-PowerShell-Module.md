@@ -20,7 +20,7 @@ Get-Module RespClient
 ```
 ModuleType Version Name       ExportedCommands                                                                         
 ---------- ------- ----       ----------------                                                                         
-Binary     1.1.9.0 RespClient {Connect-RedisServer, Get-RedisCurrentInfo, Disconnect-RedisServer, Send-RedisCommand...}
+Binary     1.1.7.0 RespClient {Connect-RedisServer, Get-RedisCurrentInfo, Disconnect-RedisServer, Send-RedisCommand...}
 ```
 
 Congratulations!!! Now you are ready to use RespClient with PowerShell.
