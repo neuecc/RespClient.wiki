@@ -8,6 +8,9 @@ Not implement Exception:(
 
 # PowerShell
 
+- [[Install RespClient]]
+  - How to install RespClient.
+
 - [[Import as PowerShell Module]]
   - How to import RespClient as a PowerShell Module.
 
