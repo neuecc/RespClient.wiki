@@ -9,8 +9,19 @@ Not implement Exception:(
 # PowerShell
 
 - [[Import as PowerShell Module]]
+  - How to import RespClient as a PowerShell Module.
+
 - [[Connect to the Redis Server]]
+  - How to Connect to the Redis Server
+
 - [[Disconnect connection]]
+  - How to disconnect current session.
+
 - [[Authentication]]
+  - How to use password authentication with RespClient.
+
 - [[Send Single Command]]
+  - How to send simple command.
+
 - [[Pipeline Command Execution]]
+  - How to use pipeline.
