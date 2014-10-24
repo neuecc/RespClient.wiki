@@ -28,3 +28,6 @@ Not implement Exception:(
 
 - [[Pipeline Command Execution]]
   - How to use pipeline.
+
+- [[.NET like usage]]
+  - Not only Cmdlet but RespClient can be use like .NET
