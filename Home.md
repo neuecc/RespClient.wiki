@@ -29,5 +29,11 @@ Not implement Exception:(
 - [[Pipeline Command Execution]]
   - How to use pipeline.
 
+- [[Info]]
+  - Get Redis Info result in object
+
+- [[Config]]
+  - Get Redis Config
+
 - [[.NET like usage]]
   - Not only Cmdlet but RespClient can be use like .NET
