@@ -50,3 +50,5 @@ Key   Value
 ---   -----
 save
 ```
+
+Make sure AUTH command requires just one time for the session. You don't need to send it as many as you want to send new command.
