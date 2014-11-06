@@ -4,7 +4,7 @@ We think it is too much annoying to obtain required information from Redis info.
 
 RespClient gives you ability to get info as you want as KV object.
 
-# Obtain Redis inforamtion
+# Obtain Redis information
 
 RespClinet offers you simple Cmdlet ```Get-RedisInfo```.
 
