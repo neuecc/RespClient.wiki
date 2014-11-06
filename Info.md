@@ -1,0 +1,131 @@
+Redis reports us various info of Redis Server itself, Slave and Clients.
+
+But this is the one we think difficult to operate Redis to obtain required information, as redis returns all info into single string, then we need to parse it to obtain required information! It annoy you so much, I believe.
+
+Now RespClient gives you ability to get info as you want by object with simple and easy way.
+
+# Obtain Redis infomration
+
+RespClinet offers you simple Cmdlet.
+
+```PowerShell
+Get-Redisinfo
+```
+
+This returns each information as Dictionary<<string>, <string>>.
+
+```
+Key                            Value                                   
+---                            -----                                   
+redis_version                  2.8.17                                  
+redis_git_sha1                 00000000                                
+redis_git_dirty                0                                       
+redis_build_id                 e1f61e287dff4649                        
+redis_mode                     standalone                              
+os                             Windows                                 
+arch_bits                      64                                      
+multiplexing_api               winsock_IOCP                            
+gcc_version                    0.0.0                                   
+process_id                     1796                                    
+run_id                         5bfe64df531e95eebd765384602f1bf228e23b33
+tcp_port                       6379                                    
+uptime_in_seconds              2576                                    
+uptime_in_days                 0                                       
+hz                             10                                      
+lru_clock                      5945986                                 
+config_file                                                            
+connected_clients              2                                       
+client_longest_output_list     0                                       
+client_biggest_input_buf       0                                       
+blocked_clients                0                                       
+used_memory                    4378152                                 
+used_memory_human              4.18M                                   
+used_memory_rss                4344528                                 
+used_memory_peak               4378152                                 
+used_memory_peak_human         4.18M                                   
+used_memory_lua                33792                                   
+mem_fragmentation_ratio        0.99                                    
+mem_allocator                  dlmalloc-2.8                            
+loading                        0                                       
+rdb_changes_since_last_save    0                                       
+rdb_bgsave_in_progress         0                                       
+rdb_last_save_time             1415229554                              
+rdb_last_bgsave_status         ok                                      
+rdb_last_bgsave_time_sec       -1                                      
+rdb_current_bgsave_time_sec    -1                                      
+aof_enabled                    0                                       
+aof_rewrite_in_progress        0                                       
+aof_rewrite_scheduled          0                                       
+aof_last_rewrite_time_sec      -1                                      
+aof_current_rewrite_time_sec   -1                                      
+aof_last_bgrewrite_status      ok                                      
+aof_last_write_status          ok                                      
+total_connections_received     3                                       
+total_commands_processed       10                                      
+instantaneous_ops_per_sec      0                                       
+rejected_connections           0                                       
+sync_full                      0                                       
+sync_partial_ok                0                                       
+sync_partial_err               0                                       
+expired_keys                   0                                       
+evicted_keys                   0                                       
+keyspace_hits                  0                                       
+keyspace_misses                0                                       
+pubsub_channels                0                                       
+pubsub_patterns                0                                       
+latest_fork_usec               0                                       
+role                           master                                  
+connected_slaves               0                                       
+master_repl_offset             0                                       
+repl_backlog_active            0                                       
+repl_backlog_size              1048576                                 
+repl_backlog_first_byte_offset 0                                       
+repl_backlog_histlen           0                                       
+used_cpu_sys                   0.00                                    
+used_cpu_user                  0.02                                    
+used_cpu_sys_children          0.00                                    
+used_cpu_user_children         0.00                                    
+```
+
+Select Infomration
+----
+
+You can select information you want to check by ```-InfoType```.
+
+Here's sample to get about ```Clients```.
+
+```PowerShell
+Get-RedisInfo -InfoType Clients
+```
+
+Here's information only for Clients.
+
+```
+Key                        Value
+---                        -----
+connected_clients          2    
+client_longest_output_list 0    
+client_biggest_input_buf   0    
+blocked_clients            0    
+```
+
+Filter selected Key as you want
+----
+
+Hey remember ```Where-Object``` is here in PowerShell. You can easily filter key what you want.
+
+If you want to get key as ```connected_clients```.
+
+```PowerShell
+Get-RedisInfo -InfoType Clients | where Key -eq connected_clients
+```
+
+Yeah, you get it:)
+
+```
+Key               Value
+---               -----
+connected_clients 2    
+```
+
+Enjoy it.
