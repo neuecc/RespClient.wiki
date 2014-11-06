@@ -1,8 +1,8 @@
 Redis reports us various info of Redis Server itself, Slave and Clients.
 
-But this is the one we think difficult to operate Redis to obtain required information, as redis returns all info into single string, then we need to parse it to obtain required information! It annoy you so much, I believe.
+We think it is too much annoying to obtain required information from Redis info. This is because Redis returns all info into string, then we need to parse it to see required information.
 
-Now RespClient gives you ability to get info as you want by object with simple and easy way.
+RespClient gives you ability to get info as you want as KV object.
 
 # Obtain Redis infomration
 
@@ -12,7 +12,7 @@ RespClinet offers you simple Cmdlet.
 Get-Redisinfo
 ```
 
-This returns each information as Dictionary<<string>, <string>>.
+This returns each information as ```Dictionary<<string>, <string>>```.
 
 ```
 Key                            Value                                   
@@ -87,7 +87,7 @@ used_cpu_sys_children          0.00
 used_cpu_user_children         0.00                                    
 ```
 
-Select Infomration
+Select Information
 ----
 
 You can select information you want to check by ```-InfoType```.
@@ -98,7 +98,7 @@ Here's sample to get about ```Clients```.
 Get-RedisInfo -InfoType Clients
 ```
 
-Here's information only for Clients.
+Now cmdlet filter info for you and it returns only Clients section.
 
 ```
 Key                        Value
@@ -112,15 +112,15 @@ blocked_clients            0
 Filter selected Key as you want
 ----
 
-Hey remember ```Where-Object``` is here in PowerShell. You can easily filter key what you want.
+Remember ```Where-Object``` is the basic of filtering in PowerShell. You can easily filter key as you like.
 
-If you want to get key as ```connected_clients```.
+If you want to get key for ```connected_clients``` try this.
 
 ```PowerShell
 Get-RedisInfo -InfoType Clients | where Key -eq connected_clients
 ```
 
-Yeah, you get it:)
+You'll got it:)
 
 ```
 Key               Value
@@ -128,4 +128,10 @@ Key               Value
 connected_clients 2    
 ```
 
-Enjoy it.
+Want to get only for the value? here you are.
+
+```PowerShell
+(Get-RedisInfo -InfoType Clients | where Key -eq connected_clients).value
+```
+
+Wish you like this cmdlet.
