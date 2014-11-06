@@ -6,11 +6,56 @@ RespClient gives you ability to get info as you want as KV object.
 
 # Obtain Redis infomration
 
-RespClinet offers you simple Cmdlet.
+RespClinet offers you simple Cmdlet ```Get-RedisInfo```.
+
+```
+NAME
+    Get-RedisInfo
+    
+SYNTAX
+    Get-RedisInfo [[-InfoType] <RedisCommandInfoType> {Default | Server | Clients | Memory | Persistence | Stats | 
+    Replication | CPU | KeySpace | CommandStats | All}]  [<CommonParameters>]
+    
+    
+PARAMETERS
+    -InfoType <RedisCommandInfoType>
+        
+        Required?                    false
+        Position?                    0
+        Accept pipeline input?       true (ByValue, ByPropertyName)
+        Parameter set name           InfoType
+        Aliases                      None
+        Dynamic?                     false
+        
+    <CommonParameters>
+        This cmdlet supports the common parameters: Verbose, Debug,
+        ErrorAction, ErrorVariable, WarningAction, WarningVariable,
+        OutBuffer, PipelineVariable, and OutVariable. For more information, see 
+        about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216). 
+    
+    
+INPUTS
+    Redis.Protocol.RedisCommandInfoType
+    
+    
+OUTPUTS
+    System.Object
+    
+ALIASES
+    None
+    
+
+REMARKS
+    None
+```
+
+Usage
+----
 
 ```PowerShell
-Get-Redisinfo
+Get-RedisInfo
 ```
+
 
 This returns each information as ```Dictionary<<string>, <string>>```.
 
