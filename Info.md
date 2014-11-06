@@ -134,4 +134,10 @@ Want to get only for the value? here you are.
 (Get-RedisInfo -InfoType Clients | where Key -eq connected_clients).value
 ```
 
+only a value returns for you.
+ 
+```
+2
+
+```
 Wish you like this cmdlet.
