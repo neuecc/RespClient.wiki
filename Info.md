@@ -199,6 +199,8 @@ Filter selected Key as you want
 
 From RespClient 1.1.12, ```-Key``` and ```-Subkey``` are supported. You can filter keys or Subkeys like this. (you can omit InfoType)
 
+![](Image/PowerShell/Info/Intellisense.png)
+
 ```powershell
 Get-RedisInfo -InfoType Clients -Key connected_clients
 ```
