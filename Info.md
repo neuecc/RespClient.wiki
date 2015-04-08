@@ -186,18 +186,34 @@ Get-RedisInfo -InfoType Clients
 Now cmdlet filter info for you and it returns only Clients section.
 
 ```
-Key                        Value
----                        -----
-connected_clients          2    
-client_longest_output_list 0    
-client_biggest_input_buf   0    
-blocked_clients            0    
+InfoType Key                        SubKey Value
+-------- ---                        ------ -----
+Clients  connected_clients                 1    
+Clients  client_longest_output_list        0    
+Clients  client_biggest_input_buf          0    
+Clients  blocked_clients                   0    
 ```
 
 Filter selected Key as you want
 ----
 
-Remember ```Where-Object``` is the basic of filtering in PowerShell. You can easily filter key as you like.
+From RespClient 1.1.12, ```-Key``` and ```-Subkey``` are supported. You can filter keys or Subkeys like this. (you can omit InfoType)
+
+```powershell
+Get-RedisInfo -InfoType Clients -Key connected_clients
+```
+
+Only filtered key will returned.
+
+```
+InfoType Key               SubKey Value
+-------- ---               ------ -----
+Clients  connected_clients        1    
+```
+
+**Other options**
+
+```Where-Object``` is the basic of filtering in PowerShell. You can easily filter key as you like.
 
 If you want to get key for ```connected_clients``` try this.
 
