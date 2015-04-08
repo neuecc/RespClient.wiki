@@ -253,6 +253,8 @@ Previously there are difficulties to retrieve keys inside each dbs. But with sub
 Get-RedisInfo -SubKey keys
 ```
 
+![](Image/PowerShell/Info/Subkeys.png)
+
 ```
 InfoType Key SubKey Value
 -------- --- ------ -----
