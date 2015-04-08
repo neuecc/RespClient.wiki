@@ -87,8 +87,7 @@ Usage
 Get-RedisInfo
 ```
 
-
-This returns each information as <Redis.Protocol.RedisInfo[]>.
+From 1.1.12, Get-RedisInfo <Redis.Protocol.RedisInfo[]>.
 
 ```
 InfoType    Key                            SubKey  Value                                   
@@ -197,7 +196,7 @@ Clients  blocked_clients                   0
 Filter selected Key as you want
 ----
 
-From RespClient 1.1.12, ```-Key``` and ```-Subkey``` are supported. You can filter keys or Subkeys like this. (you can omit InfoType)
+From RespClient 1.1.12, ```-Key``` and ```-Subkey``` are supported. You can filter keys or Subkeys with intellisense support.
 
 ![](Image/PowerShell/Info/Intellisense.png)
 
@@ -205,7 +204,7 @@ From RespClient 1.1.12, ```-Key``` and ```-Subkey``` are supported. You can filt
 Get-RedisInfo -InfoType Clients -Key connected_clients
 ```
 
-Only filtered key will returned.
+Only filtered key will returns for you.
 
 ```
 InfoType Key               SubKey Value
@@ -226,9 +225,9 @@ Get-RedisInfo -InfoType Clients | where Key -eq connected_clients
 You'll got it:)
 
 ```
-Key               Value
----               -----
-connected_clients 2    
+InfoType Key               SubKey Value
+-------- ---               ------ -----
+Clients  connected_clients        1    
 ```
 
 Want to get only for the value? here you are.
@@ -240,7 +239,25 @@ Want to get only for the value? here you are.
 only a value returns for you.
  
 ```
-2
+1
+```
+
+Subkey
+----
+
+Subkey is newly supported from 1.1.12. This is for arrayed kv inside db0 or other keys.
+
+Previously there are difficulties to retrieve keys inside each dbs. But with subkey you can easily obtain all information at once.
+
+```powershell
+Get-RedisInfo -SubKey keys
+```
 
 ```
+InfoType Key SubKey Value
+-------- --- ------ -----
+Keyspace db0 keys   2    
+Keyspace db1 keys   1    
+```
+
 Wish you like this cmdlet.
